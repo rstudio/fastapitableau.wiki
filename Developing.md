@@ -2,6 +2,8 @@ See [CONTRIBUTING.md](https://github.com/rstudio/fastapitableau/blob/main/CONTRI
 
 ## Releasing FastAPI Tableau
 
+To publish FastAPI Tableau releases to PyPI, you need access to that project.
+
 See the official guide on [Packaging Python Projects](https://packaging.python.org/tutorials/packaging-projects/) — it's the source for all of this.
 
 ### Step 1: Get everything ready.
@@ -11,11 +13,11 @@ See the official guide on [Packaging Python Projects](https://packaging.python.o
    - CI is passing.
    - Know your version number and its corresponding tag (e.g. 1.1.0, `v1.1.0`).
    - Do you have accounts on TestPyPI and PyPI? Can those accounts access FastAPI Tableau? (I don’t know if you can even share projects across accounts like that…)
-1. Create a branch for release prep. The name doesn’t matter. I just created `toph/1.1.1-release-prep`.
-2. Update the [changelog](https://github.com/rstudio/fastapitableau/blob/main/CHANGELOG.md), which follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)'s specification.
+2. Create a branch for release prep. The name doesn’t matter. I just created `toph/1.1.1-release-prep`.
+3. Update the [changelog](https://github.com/rstudio/fastapitableau/blob/main/CHANGELOG.md), which follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)'s specification.
    - Move the stuff from under `## [Unreleased]` to a new heading for your version, e.g. `## [1.1.0] - 2021-11-03`. Keep the Unreleased heading.
    - Update the links at the bottom of the document. Your new versions’s heading gets a link comparing its tag (which you haven’t made yet — it’s fine) to the prior release. Change `[unreleased]`’s URL to compare the new tag to `HEAD`.
-1. Update [setup.cfg](https://github.com/rstudio/fastapitableau/blob/main/setup.cfg) with the new version number. Make sure it includes any new dependencies. (You'll find out if it doesn't in a few minutes).
+4. Update [setup.cfg](https://github.com/rstudio/fastapitableau/blob/main/setup.cfg) with the new version number. Make sure it includes any new dependencies. (You'll find out if it doesn't in a few minutes).
 
 ### Step 2: Upload a build of the package to TestPyPI and install it in a new virtual environment.
 
