@@ -29,7 +29,7 @@ The official Python docs suggests making sure `twine` and `build` are up to date
    - From within your virtualenv, run `python3 -m pip install --index-url` [`https://test.pypi.org/simple/`](https://test.pypi.org/simple/)` --extra-index-url` [`https://pypi.org/simple/`](https://pypi.org/simple/)` fastapitableau`. This will allow you to install the new version from TestPyPI and its dependencies from actual PyPI.
    - Make sure the right version number shows in the resulting logs.
    - Make sure you can run `from fastapitableau import FastAPITableau` in Python.
-   - Install Uvicorn into your virtualenv and serve some example content.
+   - Install Uvicorn into your virtualenv and serve some example content. TODO: Better instructions here.
 
 If there are any issues, return to Step 1.
 
