@@ -1,5 +1,3 @@
-See [CONTRIBUTING.md](https://github.com/rstudio/fastapitableau/blob/main/CONTRIBUTING.md) for instructions on setting up your dev environment.
-
 ## Releasing FastAPI Tableau
 
 To publish FastAPI Tableau releases to PyPI, you need access to that project.
