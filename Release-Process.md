@@ -25,7 +25,7 @@ The official Python docs suggests making sure `twine` and `build` are up to date
 2. Upload the distribution archives to TestPyPI. (cf. [Packaging Python Projects > Uploading the distribution archives](https://packaging.python.org/tutorials/packaging-projects/#uploading-the-distribution-archives) and [Using TestPyPI](https://packaging.python.org/guides/using-testpypi/)). You'll need
    - Run `python3 -m twine upload --repository testpypi dist/*`. At the prompts, enter `__token__` as your username and your TestPyPI API token as the password.
    - Alternatively, put `TESTPYPI_TOKEN=<your_token>` in `.env` and run `just testpypi-upload`.
-1. Create a new virtual environment and install your package from TestPyPI. (cf. [Packaging Python Projects > Installing your newly uploaded package](https://packaging.python.org/tutorials/packaging-projects/#installing-your-newly-uploaded-package))
+1. Create a new empty virtual environment and install your package from TestPyPI. (cf. [Packaging Python Projects > Installing your newly uploaded package](https://packaging.python.org/tutorials/packaging-projects/#installing-your-newly-uploaded-package))
    - From within your virtualenv, run `python3 -m pip install --index-url` [`https://test.pypi.org/simple/`](https://test.pypi.org/simple/)` --extra-index-url` [`https://pypi.org/simple/`](https://pypi.org/simple/)` fastapitableau`. This will allow you to install the new version from TestPyPI and its dependencies from actual PyPI.
    - Make sure the right version number shows in the resulting logs.
    - Make sure you can run `from fastapitableau import FastAPITableau` in Python.
@@ -33,11 +33,10 @@ The official Python docs suggests making sure `twine` and `build` are up to date
 
 If there are any issues, return to Step 1.
 
-### Step 3: Push your branch up to `main` and tag the resulting commit.
+### Step 3: Merge your changes to `main` and tag the resulting commit.
 
-Merge your release prep branch’s changes back into `main`. The best way to do this is via a PR: you can get a sanity-check review, and make sure everything passes CI.
-
-Run the following, replacing `X.Y.Z` with your new version number, to pull the changes back down on `main` and write a new tag.
+1. Merge your release prep branch’s changes back into `main`. The best way to do this is via a PR: you can get a sanity-check review, and make sure everything passes CI.
+2. Run the following, replacing `X.Y.Z` with your new version number, to pull the changes back down on `main` and write a new tag.
 
 ```other
 git checkout main
