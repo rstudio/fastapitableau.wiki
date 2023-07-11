@@ -14,7 +14,7 @@ See the official guide on [Packaging Python Projects](https://packaging.python.o
 2. Create a branch for release prep. The name doesn’t matter. I just created `toph/1.1.1-release-prep`.
 3. Update the [changelog](https://github.com/rstudio/fastapitableau/blob/main/CHANGELOG.md), which follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)'s specification.
    - Move the stuff from under `## [Unreleased]` to a new heading for your version, e.g. `## [1.1.0] - 2021-11-03`. Keep the Unreleased heading.
-   - Update the links at the bottom of the document. Your new versions’s heading gets a link comparing its tag (which you haven’t made yet — it’s fine) to the prior release. Change `[unreleased]`’s URL to compare the new tag to `HEAD`.
+   - Update the links at the bottom of the document. Your new versions’s heading gets a link comparing its tag (which you haven’t made yet — it’s fine) to the prior release. Change `[Unreleased]`’s URL to compare the new tag to `HEAD`.
 4. Update [setup.cfg](https://github.com/rstudio/fastapitableau/blob/main/setup.cfg) with the new version number. Make sure it includes any new dependencies. (You'll find out if it doesn't in a few minutes).
 
 ### Step 2: Upload a build of the package to TestPyPI and install it in a new virtual environment.
