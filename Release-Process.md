@@ -17,11 +17,13 @@ See the official guide on [Packaging Python Projects](https://packaging.python.o
    - Update the links at the bottom of the document. Your new versions’s heading gets a link comparing its tag (which you haven’t made yet — it’s fine) to the prior release. Change `[Unreleased]`’s URL to compare the new tag to `HEAD`.
 4. Update [setup.cfg](https://github.com/rstudio/fastapitableau/blob/main/setup.cfg) with the new version number. Make sure it includes any new dependencies. (You'll find out if it doesn't in a few minutes).
 
+Don't merge the PR yet.
+
 ### Step 2: Upload a build of the package to TestPyPI and install it in a new virtual environment.
 
 The official Python docs suggests making sure `twine` and `build` are up to date, which you can do with `pipenv update`. (Aside: While writing this up, I discovered that Pipenv cannot update a single package at once, and this issue has been open for years. So many signs are pointing to switching to Poetry…)
 
-1. Build the package, which you can do with `just build`. You should see two files appear under for this version, a `.whl` and a `.tar.gz`. (cf. [Packaging Python Projects > Generating distribution archives](https://packaging.python.org/tutorials/packaging-projects/#generating-distribution-archives))
+1. Build the package, which you can do with `just build`. You should see two files appear under `dist/` for this version, a `.whl` and a `.tar.gz`. (cf. [Packaging Python Projects > Generating distribution archives](https://packaging.python.org/tutorials/packaging-projects/#generating-distribution-archives))
 2. Upload the distribution archives to TestPyPI. (cf. [Packaging Python Projects > Uploading the distribution archives](https://packaging.python.org/tutorials/packaging-projects/#uploading-the-distribution-archives) and [Using TestPyPI](https://packaging.python.org/guides/using-testpypi/)). You have two options:
    - Run `python3 -m twine upload --repository testpypi dist/*`. At the prompts, enter `__token__` as your username and your TestPyPI API token as the password.
    - Alternatively, put `TESTPYPI_TOKEN=<your_token>` in `.env` and run `just testpypi-upload`.
